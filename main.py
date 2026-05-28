@@ -1,25 +1,27 @@
-from contador import contar_archivos_por_extension
+"""Entry point: intenta abrir la interfaz Qt y retorna a modo consola si no está disponible."""
+
+import sys
 
 
-def mostrar_resultados(conteo):
-    total = sum(conteo.values())
+def run_console_mode():
+    from contador import contar_archivos_por_extension
 
-    print("\nResumen de archivos por extension")
-    print("-" * 35)
+    def mostrar_resultados(conteo):
+        total = sum(conteo.values())
+        print("\nResumen de archivos por extension")
+        print("-" * 35)
 
-    if total == 0:
-        print("No se encontraron archivos en la carpeta indicada.")
-        return
+        if total == 0:
+            print("No se encontraron archivos en la carpeta indicada.")
+            return
 
-    for extension, cantidad in sorted(conteo.items()):
-        print(f"{extension}: {cantidad}")
+        for extension, cantidad in sorted(conteo.items()):
+            print(f"{extension}: {cantidad}")
 
-    print("-" * 35)
-    print(f"Total de archivos: {total}")
+        print("-" * 35)
+        print(f"Total de archivos: {total}")
 
-
-def main():
-    print("Contador de archivos por extension")
+    print("Contador de archivos por extension (modo consola)")
     ruta = input("Ingresa la ruta de la carpeta: ").strip()
 
     if ruta == "":
@@ -37,6 +39,19 @@ def main():
         print("Error: no tienes permisos para leer esa carpeta.")
     except OSError as error:
         print(f"Error inesperado al leer la carpeta: {error}")
+
+
+def main():
+    try:
+        from PyQt5.QtWidgets import QApplication
+        from gui import MainWindow
+
+        app = QApplication(sys.argv)
+        window = MainWindow()
+        window.show()
+        sys.exit(app.exec_())
+    except Exception:
+        run_console_mode()
 
 
 if __name__ == "__main__":

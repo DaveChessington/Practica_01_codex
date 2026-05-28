@@ -6,10 +6,15 @@ Utileria sencilla en Python para contar archivos agrupados por extension dentro 
 
 - Python 3 instalado.
 - Una carpeta local para analizar.
+- `PyQt5` instalado para la interfaz gráfica.
 
 ## Instalacion o preparacion
 
-No requiere instalar paquetes externos.
+Instala las dependencias desde `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
 
 Solo descarga o conserva estos archivos en la misma carpeta:
 
